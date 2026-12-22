@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selman Rodrigues | TI, Infraestrutura & Engenharia de Software</title>
+  <meta name="description" content="Portfólio profissional de Selman Rodrigues dos Reis — Perfil híbrido unindo Infraestrutura de TI, CFTV e Desenvolvimento Full-Stack (TypeScript, React, Node.js, Express e SQLite)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #070b14;
+      --bg-secondary: #0c1220;
+      --bg-card: rgba(17, 24, 39, 0.72);
+      --bg-card-hover: rgba(23, 33, 52, 0.88);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-accent: rgba(56, 189, 248, 0.35);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-cyan: #38bdf8;
+      --accent-blue: #3b82f6;
+      --accent-emerald: #10b981;
+      --glow-cyan: rgba(56, 189, 248, 0.16);
+      --glow-blue: rgba(59, 130, 246, 0.14);
+      --shadow-card: 0 20px 40px -15px rgba(0, 0, 0, 0.55);
+    }
+
+    html.light {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #f1f5f9;
+      --bg-card: rgba(255, 255, 255, 0.92);
+      --bg-card-hover: #ffffff;
+      --border-subtle: rgba(15, 23, 42, 0.10);
+      --border-accent: rgba(2, 132, 199, 0.35);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-cyan: #0284c7;
+      --accent-blue: #2563eb;
+      --accent-emerald: #059669;
+      --glow-cyan: rgba(2, 132, 199, 0.08);
+      --glow-blue: rgba(37, 99, 235, 0.06);
+      --shadow-card: 0 12px 30px -10px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .bg-ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 15% 15%, var(--glow-cyan), transparent 42%),
+        radial-gradient(circle at 85% 25%, var(--glow-blue), transparent 45%),
+        radial-gradient(circle at 50% 85%, var(--glow-cyan), transparent 50%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 11, 20, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    html.light .navbar {
+      background: rgba(248, 250, 252, 0.85);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-menu a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-menu a:hover { color: var(--text-primary); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+
+    .theme-btn:hover { border-color: var(--border-accent); }
+
+    .btn-cta-sm {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+      color: #ffffff !important;
+      padding: 8px 16px;
+      border-radius: 9px;
+      font-weight: 600 !important;
+      font-size: 0.88rem !important;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25);
+    }
+
+    /* Hero */
+    .hero { padding: 76px 0 84px; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid var(--border-accent);
+      color: var(--accent-cyan);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 10px var(--accent-emerald);
+    }
+
+    .hero h1 {
+      font-size: 2.75rem;
+      line-height: 1.14;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8 0%, #60a5fa 50%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    html.light .gradient-text {
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 60%, #059669 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+      max-width: 570px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.28);
+      transition: transform 0.2s;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      transition: border-color 0.2s;
+    }
+
+    .btn-ghost:hover { border-color: var(--border-accent); }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .kpi-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .kpi-box strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .kpi-box span {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    /* Interactive App Mockup Card */
+    .mockup-window {
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+    }
+
+    .window-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.45);
+    }
+
+    html.light .window-bar { background: rgba(241, 245, 249, 0.9); }
+
+    .window-dots { display: flex; gap: 6px; }
+    .window-dots span { width: 10px; height: 10px; border-radius: 50%; }
+    .d-red { background: #ef4444; }
+    .d-amber { background: #f59e0b; }
+    .d-green { background: #10b981; }
+
+    .window-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .illustrative-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-cyan);
+    }
+
+    .mockup-body { padding: 18px; }
+
+    .mockup-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .m-tab {
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .m-tab.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--border-accent);
+      color: var(--accent-cyan);
+    }
+
+    .mockup-panel { display: none; }
+    .mockup-panel.active { display: block; }
+
+    .mock-stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .mock-stat {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 10px;
+    }
+
+    html.light .mock-stat { background: #f8fafc; }
+
+    .mock-stat small {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+    }
+
+    .mock-stat strong {
+      font-size: 1rem;
+      color: var(--accent-cyan);
+    }
+
+    .mock-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.76rem;
+    }
+
+    .mock-table th, .mock-table td {
+      text-align: left;
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .mock-table th {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .status-chip {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--accent-emerald);
+    }
+
+    .code-snippet {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      background: rgba(15, 23, 42, 0.55);
+      padding: 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      overflow-x: auto;
+    }
+
+    html.light .code-snippet { background: #f8fafc; }
+
+    /* Sections */
+    .section { padding: 72px 0; }
+    .section-alt {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 38px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    /* Filter Pills */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .f-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .f-pill:hover {
+      border-color: var(--border-accent);
+      color: var(--text-primary);
+    }
+
+    .f-pill.active {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    /* Case Cards */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .case-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .case-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+    }
+
+    .case-card.featured {
+      border: 1px solid var(--border-accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.12), var(--shadow-card);
+    }
+
+    .case-card.hidden { display: none; }
+
+    .case-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .tag-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 7px;
+    }
+
+    .tag-prod {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .tag-infra {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-cyan);
+    }
+
+    .case-period {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .case-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .case-company {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      margin-bottom: 12px;
+    }
+
+    .case-summary {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .case-impact {
+      background: rgba(15, 23, 42, 0.42);
+      border-left: 3px solid var(--accent-cyan);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    html.light .case-impact { background: #f8fafc; }
+
+    .case-impact strong { color: var(--text-primary); }
+
+    .stack-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: auto;
+    }
+
+    .stack-pills span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.10);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .case-actions {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-details {
+      background: none;
+      border: none;
+      color: var(--accent-cyan);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .btn-details:hover { text-decoration: underline; }
+
+    /* Skills Matrix */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .matrix-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .matrix-card h3 {
+      font-size: 1.06rem;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .skill-row { margin-bottom: 14px; }
+    .skill-row:last-child { margin-bottom: 0; }
+
+    .skill-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 5px;
+    }
+
+    .skill-label span:first-child {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .skill-label span:last-child {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--accent-cyan);
+    }
+
+    .skill-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+    }
+
+    /* Timeline */
+    .timeline-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .t-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .t-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      padding-top: 2px;
+    }
+
+    .t-body h3 {
+      font-size: 1.04rem;
+      margin-bottom: 4px;
+    }
+
+    .t-body p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Contact */
+    .contact-panel {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(59, 130, 246, 0.10));
+      border: 1px solid var(--border-accent);
+      border-radius: 20px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .contact-panel h2 {
+      font-size: 1.85rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-panel p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .c-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .c-tile:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+
+    .c-tile small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
+    }
+
+    .c-tile strong {
+      font-size: 0.85rem;
+      word-break: break-word;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-accent);
+      border-radius: 16px;
+      max-width: 650px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    .layer-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+    }
+
+    .layer-card h4 {
+      color: var(--accent-cyan);
+      font-size: 0.92rem;
+      margin-bottom: 3px;
+    }
+
+    .layer-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .cases-grid, .matrix-grid, .contact-panel {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 { font-size: 2.15rem; }
+      .t-item { grid-template-columns: 1fr; gap: 6px; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-menu { display: none; }
+      .kpi-strip, .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-ambient"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="logo">
+        <span class="logo-icon">SR</span>
+        <span>Selman Rodrigues</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="#projetos">Projetos & Cases</a>
+        <a href="#competencias">Stack Técnica</a>
+        <a href="#trajetoria">Trajetória</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeToggle" title="Alternar tema claro/escuro" aria-label="Alternar tema">☀️</button>
+        <a href="#contato" class="btn-cta-sm">Falar Comigo</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge-pill">
+          <span class="pulse-dot"></span>
+          Infraestrutura de TI • CFTV • Desenvolvimento Full-Stack
+        </div>
+        <h1>
+          Soluções reais entre <span class="gradient-text">Infraestrutura Física</span> e <span class="gradient-text">Engenharia de Software</span>.
+        </h1>
+        <p class="hero-desc">
+          Sou <strong>Selman Rodrigues dos Reis</strong> (Paracatu - MG). Uno vivência sólida em suporte corporativo, redes, fibra óptica e segurança eletrônica ao desenvolvimento de aplicações web em produção com <strong>TypeScript, React, Node.js, Express e SQLite</strong>.
+        </p>
+        <div class="hero-buttons">
+          <a href="#projetos" class="btn-primary">Explorar Cases Técnicos →</a>
+          <a href="#competencias" class="btn-ghost">Ver Stack & Níveis</a>
+        </div>
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <strong>App em Produção</strong>
+            <span>Inventário de CFTV ativo na indústria</span>
+          </div>
+          <div class="kpi-box">
+            <strong>Experiência Corporativa</strong>
+            <span>VPA Bioenergia & Kinross Gold</span>
+          </div>
+          <div class="kpi-box">
+            <strong>Eng. de Software</strong>
+            <span>Graduação em curso (2024–2027)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive App Preview Card -->
+      <div class="mockup-window">
+        <div class="window-bar">
+          <div class="window-dots">
+            <span class="d-red"></span>
+            <span class="d-amber"></span>
+            <span class="d-green"></span>
+          </div>
+          <span class="window-label">cftv-inventory-app • v1.0</span>
+          <span class="illustrative-tag">Interface Ilustrativa</span>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-tabs">
+            <button class="m-tab active" data-panel="panel-overview">Visão Geral</button>
+            <button class="m-tab" data-panel="panel-assets">Ativos Campo</button>
+            <button class="m-tab" data-panel="panel-stack">Arquitetura</button>
+          </div>
+
+          <div class="mockup-panel active" id="panel-overview">
+            <div class="mock-stat-row">
+              <div class="mock-stat">
+                <small>Rastreabilidade</small>
+                <strong>100% Digital</strong>
+              </div>
+              <div class="mock-stat">
+                <small>Persistência</small>
+                <strong>SQLite Local</strong>
+              </div>
+              <div class="mock-stat">
+                <small>Status</small>
+                <strong>Em Produção</strong>
+              </div>
+            </div>
+            <table class="mock-table">
+              <thead>
+                <tr>
+                  <th>Módulo</th>
+                  <th>Finalidade Operacional</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Cadastro Ativos</td>
+                  <td>Câmeras IP, NVRs e pontos ópticos</td>
+                  <td><span class="status-chip">Ativo</span></td>
+                </tr>
+                <tr>
+                  <td>Controle Estoque</td>
+                  <td>Solicitação e baixa de materiais</td>
+                  <td><span class="status-chip">Ativo</span></td>
+                </tr>
+                <tr>
+                  <td>Consulta Rápida</td>
+                  <td>Localização e histórico em campo</td>
+                  <td><span class="status-chip">Ativo</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mockup-panel" id="panel-assets">
+            <table class="mock-table">
+              <thead>
+                <tr>
+                  <th>Tipo de Ativo</th>
+                  <th>Controle Registrado</th>
+                  <th>Integração</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Câmeras IP / Speed Dome</td>
+                  <td>Setor, IP, status e manutenção</td>
+                  <td>NVR / Digifort</td>
+                </tr>
+                <tr>
+                  <td>Gravadores NVR</td>
+                  <td>Canais ativos e armazenamento</td>
+                  <td>Rede TCP/IP</td>
+                </tr>
+                <tr>
+                  <td>Insumos & Fibra</td>
+                  <td>Saldo, reservas e solicitações</td>
+                  <td>Estoque CFTV</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mockup-panel" id="panel-stack">
+            <pre class="code-snippet"><code>// Stack real em execução
+Runtime : Node.js 26.14.0 (FNM)
+Frontend: React + TypeScript + Vite
+Backend : Express REST API (TS)
+Database: SQLite (relacional leve)</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projetos & Cases -->
+  <section id="projetos" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">// Portfólio Técnico</span>
+        <h2>Projetos & Cases em Destaque</h2>
+        <p>Filtre por frente de atuação para visualizar entregas de desenvolvimento de software e operações de infraestrutura.</p>
+      </div>
+
+      <div class="filters">
+        <button class="f-pill active" data-filter="all">Todos os Cases (4)</button>
+        <button class="f-pill" data-filter="dev">Desenvolvimento Full-Stack</button>
+        <button class="f-pill" data-filter="infra">Infraestrutura, Redes & CFTV</button>
+      </div>
+
+      <div class="cases-grid">
+        <!-- Case 1 -->
+        <article class="case-card featured" data-cat="dev infra">
+          <div class="case-meta">
+            <span class="tag-badge tag-prod">● Em Produção • Case Principal</span>
+            <span class="case-period">2026</span>
+          </div>
+          <h3>Sistema de Inventário e Gestão de Ativos de CFTV</h3>
+          <div class="case-company">VPA Bioenergia • Paracatu - MG</div>
+          <p class="case-summary">
+            Aplicação web full-stack desenvolvida para centralizar o inventário de câmeras, gravadores NVR, solicitações de compra e controle de estoque de materiais de segurança eletrônica.
+          </p>
+          <div class="case-impact">
+            <strong>Impacto Operacional:</strong> Substituiu controles manuais fragmentados por uma base única e consultável em campo, agilizando conferências e planejamento de materiais.
+          </div>
+          <div class="stack-pills">
+            <span>Node.js 26.14 (FNM)</span>
+            <span>TypeScript</span>
+            <span>React</span>
+            <span>Vite</span>
+            <span>Express</span>
+            <span>SQLite</span>
+          </div>
+          <div class="case-actions">
+            <button class="btn-details" id="openArchModal">Ver detalhes da arquitetura →</button>
+          </div>
+        </article>
+
+        <!-- Case 2 -->
+        <article class="case-card" data-cat="infra">
+          <div class="case-meta">
+            <span class="tag-badge tag-infra">Infraestrutura & Campo</span>
+            <span class="case-period">2026</span>
+          </div>
+          <h3>Rede Óptica, CFTV Industrial e Automação Abastec</h3>
+          <div class="case-company">VPA Bioenergia • Paracatu - MG</div>
+          <p class="case-summary">
+            Execução de conexões e fusões de fibra óptica, configuração física e lógica de câmeras IP e NVRs, além do monitoramento operacional da automação Abastec no posto de combustíveis interno.
+          </p>
+          <div class="case-impact">
+            <strong>Entregas:</strong> Fusão óptica, endereçamento IP, comissionamento de câmeras e suporte contínuo aos pontos críticos de operação.
+          </div>
+          <div class="stack-pills">
+            <span>Fibra Óptica</span>
+            <span>NVR & Câmeras IP</span>
+            <span>Redes TCP/IP</span>
+            <span>Automação Abastec</span>
+          </div>
+        </article>
+
+        <!-- Case 3 -->
+        <article class="case-card" data-cat="infra">
+          <div class="case-meta">
+            <span class="tag-badge tag-infra">Suporte Corporativo</span>
+            <span class="case-period">2025 – 2026</span>
+          </div>
+          <h3>Service Desk, Active Directory, GPO e Digifort</h3>
+          <div class="case-company">Kinross Gold Corporation • Minas Gerais</div>
+          <p class="case-summary">
+            Atendimento técnico presencial e remoto em operação multinacional, gerenciando acessos e políticas via Active Directory e GPO, preparação de estações e suporte à plataforma Digifort.
+          </p>
+          <div class="case-impact">
+            <strong>Ecossistema:</strong> ServiceNow, Active Directory, GPO, Microsoft 365, Teams, Senior X, SGI e Digifort.
+          </div>
+          <div class="stack-pills">
+            <span>Active Directory</span>
+            <span>GPO</span>
+            <span>ServiceNow</span>
+            <span>Microsoft 365</span>
+            <span>Digifort</span>
+          </div>
+        </article>
+
+        <!-- Case 4 -->
+        <article class="case-card" data-cat="infra">
+          <div class="case-meta">
+            <span class="tag-badge tag-infra">Redes & Telecom</span>
+            <span class="case-period">2015 – 2024</span>
+          </div>
+          <h3>Cabeamento Estruturado, Redes Locais e PABX</h3>
+          <div class="case-company">Leantech Automação & SR dos Reis Informática</div>
+          <p class="case-summary">
+            Implantação de infraestrutura de rede, configuração de switches, roteadores, DHCP/DNS, centrais PABX Intelbras e sistemas de segurança eletrônica para ambientes comerciais, escolares e públicos.
+          </p>
+          <div class="case-impact">
+            <strong>Escopo:</strong> Suporte remoto (AnyDesk), manutenção de hardware e noções operacionais em Windows Server.
+          </div>
+          <div class="stack-pills">
+            <span>Cabeamento Estruturado</span>
+            <span>DHCP / DNS</span>
+            <span>PABX Intelbras</span>
+            <span>Switches & Roteadores</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Matriz Técnica Transparente -->
+  <section id="competencias" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">// Matriz de Competências</span>
+        <h2>Stack Técnica & Nível Real de Vivência</h2>
+        <p>Transparência total sobre o que já executo com autonomia no dia a dia e onde possuo base teórica/operacional em evolução.</p>
+      </div>
+
+      <div class="matrix-grid">
+        <div class="matrix-card">
+          <h3>💻 Desenvolvimento Full-Stack</h3>
+          <div class="skill-row">
+            <div class="skill-label"><span>TypeScript & React (Vite)</span><span>Prática / Produção</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 78%;"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-label"><span>Node.js 26 (FNM) & Express</span><span>Prática / Produção</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 75%;"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-label"><span>SQLite & Modelagem Relacional</span><span>Prática / Produção</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 74%;"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-label"><span>Git & GitHub</span><span>Uso Contínuo</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 72%;"></div></div>
+          </div>
+        </div>
+
+        <div class="matrix-card">
+          <h3>🖥️ Suporte Corporativo & Sistemas</h3>
+          <div class="skill-row">
+            <div class="skill-label"><span>Help Desk / Service Desk (ServiceNow)</span><span>Sólida</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 90%;"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-label"><span>Active Directory, GPO & M365</span><span>Prática</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 82%;"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-label"><span>Windows Server</span><span>Noções Operacionais</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 52%;"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-label"><span>VMware & Hyper-V</span><span>Base Teórica</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 40%;"></div></div>
+          </div>
+        </div>
+
+        <div class="matrix-card">
+          <h3>🔌 Redes, Fibra & Segurança Eletrônica</h3>
+          <div class="skill-row">
+            <div class="skill-label"><span>CFTV, NVR, Câmeras IP & Digifort</span><span>Especialista</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 94%;"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-label"><span>Fibra Óptica (Conexões e Fusão)</span><span>Prática</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 85%;"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-label"><span>Redes TCP/IP, DHCP, DNS & Cabeamento</span><span>Prática</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 80%;"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-label"><span>PABX Intelbras & Controle de Acesso</span><span>Sólida</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 86%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trajetória -->
+  <section id="trajetoria" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">// Experiência & Formação</span>
+        <h2>Linha do Tempo Profissional</h2>
+      </div>
+
+      <div class="timeline-list">
+        <div class="t-item">
+          <div class="t-date">03/2026 – Atual</div>
+          <div class="t-body">
+            <h3>Técnico em CFTV — VPA Bioenergia</h3>
+            <p>Desenvolvimento do sistema interno de inventário de CFTV, fusões de fibra óptica, configuração de câmeras/NVR, controle de estoque de materiais e acompanhamento da automação Abastec.</p>
+          </div>
+        </div>
+
+        <div class="t-item">
+          <div class="t-date">06/2025 – 03/2026</div>
+          <div class="t-body">
+            <h3>Estagiário em Suporte de TI — Kinross Gold Corporation</h3>
+            <p>Atendimento presencial e remoto, gestão de acessos via Active Directory e GPO, ServiceNow, Microsoft 365, Senior X e suporte à plataforma Digifort.</p>
+          </div>
+        </div>
+
+        <div class="t-item">
+          <div class="t-date">02/2024 – 12/2027</div>
+          <div class="t-body">
+            <h3>Bacharelado em Engenharia de Software — Universidade Anhanguera</h3>
+            <p>Formação superior em andamento consolidando engenharia de requisitos, arquitetura de software, banco de dados e desenvolvimento full-stack.</p>
+          </div>
+        </div>
+
+        <div class="t-item">
+          <div class="t-date">2020 – 2024</div>
+          <div class="t-body">
+            <h3>Técnico de Informática & Analista de Suporte — Leantech, Aquário de Ubatuba e Centralmed</h3>
+            <p>Manutenção de computadores e periféricos, suporte remoto, redes DHCP/DNS, telefonia PABX e suporte em ambientes corporativos e hospitalares.</p>
+          </div>
+        </div>
+
+        <div class="t-item">
+          <div class="t-date">2017 – 2020</div>
+          <div class="t-body">
+            <h3>Vivência Internacional — LANGAN Couriers Limited (Oranmore, Irlanda)</h3>
+            <p>Quase 3 anos de experiência profissional na Irlanda, desenvolvendo inglês intermediário na prática e alta adaptabilidade operacional.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato" class="section">
+    <div class="container">
+      <div class="contact-panel">
+        <div>
+          <span class="eyebrow">// Contato Direto</span>
+          <h2>Pronto para somar na sua equipe de TI ou Desenvolvimento</h2>
+          <p>
+            Disponível para conversas sobre oportunidades em Suporte N2, Infraestrutura, Segurança Eletrônica ou Desenvolvimento Full-Stack Júnior/Estágio.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <button class="c-tile" id="copyEmailBtn" type="button">
+            <small>E-mail (clique para copiar)</small>
+            <strong id="emailText">selman.rodrigues@hotmail.com</strong>
+          </button>
+          <a href="https://wa.me/5512997552103" target="_blank" rel="noopener noreferrer" class="c-tile">
+            <small>Telefone / WhatsApp</small>
+            <strong>(12) 99755-2103</strong>
+          </a>
+          <a href="https://github.com/jedijaca" target="_blank" rel="noopener noreferrer" class="c-tile">
+            <small>GitHub</small>
+            <strong>github.com/SelmanReis</strong>
+          </a>
+          <a href="https://www.linkedin.com/in/selmanrreis" target="_blank" rel="noopener noreferrer" class="c-tile">
+            <small>LinkedIn</small>
+            <strong>linkedin.com/in/SelmanReis</strong>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="yearNow"></span> Selman Rodrigues dos Reis • Paracatu - MG</span>
+      <span>Perfil Híbrido • Infraestrutura de TI & Engenharia de Software</span>
+    </div>
+  </footer>
+
+  <!-- Modal Arquitetura -->
+  <div class="modal-overlay" id="archModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-labelledby="archTitle">
+      <div class="modal-top">
+        <h3 id="archTitle">Arquitetura — Sistema de Inventário de CFTV</h3>
+        <button class="modal-close" id="closeArchModal" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="layer-card">
+        <h4>1. Camada de Interface (React + TypeScript + Vite)</h4>
+        <p>SPA responsiva e tipada para busca instantânea de câmeras, NVRs, status de operação e movimentação de insumos de instalação.</p>
+      </div>
+      <div class="layer-card">
+        <h4>2. Camada de API (Node.js 26.14.0 via FNM + Express)</h4>
+        <p>Serviço RESTful em TypeScript responsável pelas regras de negócio, validação de entradas/saídas de estoque e rastreabilidade por setor.</p>
+      </div>
+      <div class="layer-card">
+        <h4>3. Camada de Dados (SQLite)</h4>
+        <p>Banco de dados relacional embutido, garantindo zero sobrecarga de servidor, backup simples e resposta imediata na rede local.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+      // Alternar tema Dark / Light
+      const themeBtn = document.getElementById('themeToggle');
+      const htmlEl = document.documentElement;
+      themeBtn.addEventListener('click', () => {
+        const isLight = htmlEl.classList.toggle('light');
+        themeBtn.textContent = isLight ? '🌙' : '☀️';
+      });
+
+      // Abas do card interativo no Hero
+      const mTabs = document.querySelectorAll('.m-tab');
+      const mPanels = document.querySelectorAll('.mockup-panel');
+      mTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          mTabs.forEach(t => t.classList.remove('active'));
+          mPanels.forEach(p => p.classList.remove('active'));
+          tab.classList.add('active');
+          document.getElementById(tab.dataset.panel).classList.add('active');
+        });
+      });
+
+      // Filtro de cases
+      const filterPills = document.querySelectorAll('.f-pill');
+      const caseCards = document.querySelectorAll('.case-card');
+      filterPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          filterPills.forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          const filter = pill.dataset.filter;
+          caseCards.forEach(card => {
+            const cats = card.dataset.cat || '';
+            card.classList.toggle('hidden', filter !== 'all' && !cats.includes(filter));
+          });
+        });
+      });
+
+      // Copiar e-mail
+      const copyBtn = document.getElementById('copyEmailBtn');
+      const emailText = document.getElementById('emailText');
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('selman.rodrigues@hotmail.com');
+          emailText.textContent = 'E-mail copiado! ✓';
+          setTimeout(() => {
+            emailText.textContent = 'selman.rodrigues@hotmail.com';
+          }, 2200);
+        } catch (err) {
+          window.location.href = 'mailto:selman.rodrigues@hotmail.com';
+        }
+      });
+
+      // Modal arquitetura
+      const archModal = document.getElementById('archModal');
+      document.getElementById('openArchModal').addEventListener('click', () => {
+        archModal.classList.add('open');
+      });
+      document.getElementById('closeArchModal').addEventListener('click', () => {
+        archModal.classList.remove('open');
+      });
+      archModal.addEventListener('click', (e) => {
+        if (e.target === archModal) archModal.classList.remove('open');
+      });
+    });
+  </script>
+</body>
+</html>
