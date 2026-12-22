@@ -1,26 +1,26 @@
-# Selman Reis
+# Selman Rodrigues dos Reis
 
-Portfólio profissional de desenvolvimento de software.
+Portfólio profissional de TI, infraestrutura, CFTV e desenvolvimento de software.
 
-## Sobre mim
+## Visão geral
 
-Tenho interesse em desenvolvimento de software, organização de projetos e aprendizado contínuo. Este espaço reúne minha trajetória técnica e projetos selecionados.
+Site interativo com temas claro e escuro, filtros de projetos e uma prévia ilustrativa do sistema de inventário de CFTV.
 
-## Projetos
+## Estrutura
 
-| Projeto | Descrição |
-| --- | --- |
-| Portfólio profissional | Organização da minha apresentação e dos meus projetos neste repositório. |
+- `index.html` — página principal com estilos e interações.
+- `.gitignore` — exclusões de arquivos locais.
 
-## Estudos
+## Executar localmente
 
-- Python
-- Java
+Abra `index.html` no navegador. O site não exige instalação ou processo de compilação.
+
+## GitHub Pages
+
+Em **Settings → Pages**, selecione **Deploy from a branch**, a branch `VPA` e a pasta `/ (root)`. Salve para iniciar a publicação.
 
 ## Contato
 
 - [GitHub](https://github.com/jedijaca)
-
-## Organização
-
-Este portfólio será atualizado com a evolução dos projetos, incluindo documentação, tecnologias utilizadas e instruções de execução.
+- [LinkedIn](https://www.linkedin.com/in/selmanrreis)
+- [E-mail](mailto:selman.rodrigues@hotmail.com)
