@@ -17,7 +17,7 @@ Abra `index.html` no navegador. O site não exige instalação ou processo de co
 
 ## GitHub Pages
 
-Em **Settings → Pages**, selecione **Deploy from a branch**, a branch `VPA` e a pasta `/ (root)`. Salve para iniciar a publicação.
+Em **Settings → Pages**, selecione **Deploy from a branch**, a branch `main` e a pasta `/ (root)`. Salve para iniciar a publicação.
 
 ## Contato
 
